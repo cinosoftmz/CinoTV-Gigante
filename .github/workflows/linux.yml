@@ -1,0 +1,89 @@
+name: Build Linux Executable
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  build-linux:
+    name: Qt Linux AppImage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install Qt Linux
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: "6.7.3"
+          host: "linux"
+          target: "desktop"
+          arch: "linux_gcc_64"
+          modules: "qtmultimedia"
+          setup-python: false
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build libfuse2 libgl1-mesa-dev libegl1-mesa-dev
+
+      - name: Configure
+        run: |
+          "$QT_ROOT_DIR/bin/qt-cmake" -S . -B build/linux \
+            -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR"
+
+      - name: Build
+        run: |
+          cmake --build build/linux --parallel
+
+      - name: Prepare AppDir
+        run: |
+          mkdir -p AppDir/usr/bin AppDir/usr/share/applications AppDir/usr/share/icons/hicolor/256x256/apps
+          cp build/linux/CinoTVGigante AppDir/usr/bin/CinoTVGigante
+          cp assets/cinotv-logo.png AppDir/usr/share/icons/hicolor/256x256/apps/cinotv-gigante.png
+          cat > AppDir/CinoTVGigante.desktop <<'EOF'
+          [Desktop Entry]
+          Type=Application
+          Name=CinoTV Gigante
+          Exec=CinoTVGigante
+          Icon=cinotv-gigante
+          Categories=AudioVideo;Video;
+          Terminal=false
+          EOF
+          cp AppDir/CinoTVGigante.desktop AppDir/usr/share/applications/CinoTVGigante.desktop
+          cp AppDir/CinoTVGigante.desktop AppDir/CinoTVGigante.desktop
+          cp AppDir/usr/share/icons/hicolor/256x256/apps/cinotv-gigante.png AppDir/cinotv-gigante.png
+          chmod +x AppDir/usr/bin/CinoTVGigante
+
+      - name: Deploy Qt libraries
+        run: |
+          "$QT_ROOT_DIR/bin/linuxdeployqt" "AppDir/usr/bin/CinoTVGigante" \
+            -qmldir=qml \
+            -appimage \
+            -bundle-non-qt-libs \
+            -verbose=1
+
+      - name: Upload Linux AppDir and executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: CinoTVGigante-Linux-x64
+          path: |
+            AppDir
+            AppDir/usr/bin/CinoTVGigante
+            CinoTVGigante*.AppImage
+          if-no-files-found: error
+          retention-days: 14
