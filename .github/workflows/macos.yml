@@ -1,0 +1,64 @@
+name: Build macOS DMG
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  build-macos:
+    name: Qt macOS Desktop
+    runs-on: macos-14
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Qt macOS
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: "6.7.3"
+          host: "mac"
+          target: "desktop"
+          arch: "clang_64"
+          modules: "qtmultimedia"
+          setup-python: false
+
+      - name: Configure
+        run: |
+          cmake -S . -B build/macos \
+            -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR"
+
+      - name: Build macOS app
+        run: |
+          cmake --build build/macos --parallel
+
+      - name: Create DMG
+        run: |
+          "$QT_ROOT_DIR/bin/macdeployqt" \
+            build/macos/CinoTVGigante.app \
+            -dmg \
+            -always-overwrite
+
+      - name: Locate DMG
+        id: dmg
+        run: |
+          DMG=$(find build/macos -type f -name "*.dmg" | head -n 1)
+          test -n "$DMG"
+          echo "dmg=$DMG" >> "$GITHUB_OUTPUT"
+
+      - name: Upload macOS DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: CinoTVGigante-macOS
+          path: ${{ steps.dmg.outputs.dmg }}
+          if-no-files-found: error
+          retention-days: 14

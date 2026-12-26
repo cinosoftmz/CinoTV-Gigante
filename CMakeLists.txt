@@ -53,6 +53,16 @@ if(WIN32)
     )
 endif()
 
+if(APPLE)
+    set_target_properties(CinoTVGigante PROPERTIES
+        MACOSX_BUNDLE TRUE
+        MACOSX_BUNDLE_BUNDLE_NAME "CinoTV Gigante"
+        MACOSX_BUNDLE_BUNDLE_VERSION "2.2.0"
+        MACOSX_BUNDLE_SHORT_VERSION_STRING "2.2.0"
+        MACOSX_BUNDLE_GUI_IDENTIFIER "com.cinosoft.cinotvgigante"
+    )
+endif()
+
 if(ANDROID)
     set_target_properties(CinoTVGigante PROPERTIES
         QT_ANDROID_PACKAGE_SOURCE_DIR "${CMAKE_CURRENT_SOURCE_DIR}/android"
