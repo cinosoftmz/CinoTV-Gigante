@@ -38,18 +38,17 @@ jobs:
 
       - name: Bridge Qt Quick CMake metadata
         run: |
-          for component in Qml Quick QuickControls2 QuickControls2Basic QuickControls2Fusion QuickControls2Imagine QuickControls2Material QuickControls2Universal Multimedia MultimediaQuick; do
-            src="$QT_HOST_PATH/lib/cmake/Qt6$component"
-            dst="$QT_ROOT_DIR/lib/cmake/Qt6$component"
-            if [ -d "$src" ] && [ ! -d "$dst" ]; then
+          mkdir -p "$QT_ROOT_DIR/lib/cmake"
+          for src in "$QT_HOST_PATH"/lib/cmake/Qt6*; do
+            [ -d "$src" ] || continue
+            component=$(basename "$src")
+            dst="$QT_ROOT_DIR/lib/cmake/$component"
+            if [ ! -d "$dst" ]; then
               cp -a "$src" "$dst"
             fi
           done
           find "$QT_ROOT_DIR/lib/cmake" -type f \( -name '*Targets.cmake' -o -name '*Targets-noconfig.cmake' \) -exec sed -i \
-            -e 's/libQt6Qml\.so\.6\.7\.3/libQt6Qml_arm64-v8a.so/g' \
-            -e 's/libQt6Quick\.so\.6\.7\.3/libQt6Quick_arm64-v8a.so/g' \
-            -e 's/libQt6QuickControls2\.so\.6\.7\.3/libQt6QuickControls2_arm64-v8a.so/g' \
-            -e 's/libQt6Multimedia\.so\.6\.7\.3/libQt6Multimedia_arm64-v8a.so/g' {} +
+            -E 's/(libQt6[[:alnum:]_]+)\.so\.6\.7\.3/\1_arm64-v8a.so/g' {} +
 
       - name: Prepare Android resources
         run: |
@@ -67,8 +66,7 @@ jobs:
             -DANDROID_STL=c++_shared \
             -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR;$QT_HOST_PATH" \
             -DQt6_DIR="$QT_ROOT_DIR/lib/cmake/Qt6" \
-            -DQT_HOST_PATH="$QT_HOST_PATH" \
-            -DQT_DEBUG_FIND_PACKAGE=ON
+            -DQT_HOST_PATH="$QT_HOST_PATH"
 
       - name: Build APK
         run: |
