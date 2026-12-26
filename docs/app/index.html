@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090909">
+  <title>CinoTV Gigante</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div id="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">C</div>
+      </div>
+      <nav id="nav"></nav>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <span class="brand-name">CinoTV Gigante</span>
+          <h1 id="page-title">Todos os canais</h1>
+        </div>
+        <div class="top-actions">
+          <select id="language-select" aria-label="Idioma"></select>
+          <button id="refresh-button" class="secondary" type="button">Atualizar</button>
+        </div>
+      </header>
+
+      <section class="filters">
+        <input id="search" type="search" placeholder="Pesquisar canal, país ou categoria…">
+        <select id="country-filter" aria-label="País"></select>
+        <select id="category-filter" aria-label="Categoria"></select>
+      </section>
+
+      <section class="content">
+        <div class="channel-section">
+          <div class="section-heading">
+            <strong id="channel-heading">Todos os canais</strong>
+            <span id="channel-count"></span>
+          </div>
+          <div id="status" class="status"></div>
+          <div id="channel-grid" class="channel-grid"></div>
+        </div>
+
+        <aside class="player-panel">
+          <div class="live-label"><span>AO VIVO</span></div>
+          <video id="player" controls playsinline></video>
+          <h2 id="player-title">A carregar televisão...</h2>
+          <p id="player-status"></p>
+        </aside>
+      </section>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.20/dist/hls.min.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
