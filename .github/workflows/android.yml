@@ -58,7 +58,7 @@ jobs:
 
       - name: Configure
         run: |
-          cmake -S . -B build/android \
+          "$QT_ROOT_DIR/bin/qt-cmake" -S . -B build/android \
             -G Ninja \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK_ROOT/build/cmake/android.toolchain.cmake" \
