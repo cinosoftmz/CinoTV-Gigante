@@ -218,6 +218,11 @@ h1 {
   font-size: 12px;
 }
 
+.footer a {
+  color: var(--gold);
+  text-decoration: none;
+}
+
 @keyframes float {
   0%, 100% { transform: translateY(0) rotate(-1deg); }
   50% { transform: translateY(-8px) rotate(1deg); }
