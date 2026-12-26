@@ -13,7 +13,7 @@ permissions:
 jobs:
   build-macos:
     name: Qt macOS Desktop
-    runs-on: macos-latest
+    runs-on: macos-13
     timeout-minutes: 45
 
     steps:
@@ -31,7 +31,7 @@ jobs:
           version: "6.7.3"
           host: "mac"
           target: "desktop"
-          arch: "mac_arm64"
+          arch: "clang_64"
           modules: "qtmultimedia"
           setup-python: false
 
