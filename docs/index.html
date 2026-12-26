@@ -11,9 +11,27 @@
   <header class="hero">
     <div class="hero-inner">
       <img class="logo" src="./downloads/cinotv-logo.png" alt="CinoTV Gigante">
-      <div class="eyebrow">Escolha a sua plataforma</div>
+      <div class="language-picker">
+        <label for="site-language" id="language-label">Idioma</label>
+        <select id="site-language" aria-label="Idioma">
+          <option value="pt-PT">Português</option>
+          <option value="en-US">English</option>
+          <option value="es-ES">Español</option>
+          <option value="fr-FR">Français</option>
+          <option value="it-IT">Italiano</option>
+          <option value="de-DE">Deutsch</option>
+          <option value="ja-JP">日本語</option>
+          <option value="zh-CN">中文</option>
+          <option value="ru-RU">Русский</option>
+          <option value="ar-SA">العربية</option>
+          <option value="hi-IN">हिन्दी</option>
+          <option value="ko-KR">한국어</option>
+          <option value="sw-KE">Kiswahili</option>
+        </select>
+      </div>
+      <div class="eyebrow" id="eyebrow">Escolha a sua plataforma</div>
       <h1>CinoTV Gigante</h1>
-      <p>Uma iniciativa social e tecnológica da Cinosoft criada para aproximar pessoas de notícias, cultura, desporto e entretenimento de vários países. CinoTV Gigante reúne mais de 10.400 canais públicos e gratuitos de diferentes regiões num só lugar, oferecendo uma experiência simples e acessível em todo o mundo. O catálogo de dados é fornecido pelo <strong>iptv-org</strong>, aos quais são atribuídos os créditos pela organização das informações públicas dos canais.</p>
+      <p id="hero-description">Uma iniciativa social e tecnológica da Cinosoft criada para aproximar pessoas de notícias, cultura, desporto e entretenimento de vários países. CinoTV Gigante reúne mais de 10.400 canais públicos e gratuitos de diferentes regiões num só lugar, oferecendo uma experiência simples e acessível em todo o mundo. O catálogo de dados é fornecido pelo <strong>iptv-org</strong>, aos quais são atribuídos os créditos pela organização das informações públicas dos canais.</p>
     </div>
   </header>
 
@@ -21,10 +39,10 @@
     <article class="download-card windows">
       <div class="platform-icon" aria-hidden="true">⊞</div>
       <div class="card-copy">
-        <h2>Windows</h2>
-        <p><strong>Requisitos:</strong> Windows 10 ou 11, 64 bits, 2 GB de RAM e conexão à Internet.</p>
+        <h2 id="windows-title">Windows</h2>
+        <p id="windows-requirements"><strong>Requisitos:</strong> Windows 10 ou 11, 64 bits, 2 GB de RAM e conexão à Internet.</p>
         <a class="download-button" href="./downloads/CinoTVGigante-Setup.exe" download>
-          ⬇ Baixar para Windows
+          <span id="windows-download">⬇ Baixar para Windows</span>
         </a>
       </div>
     </article>
@@ -32,10 +50,10 @@
     <article class="download-card android">
       <div class="platform-icon" aria-hidden="true">▶</div>
       <div class="card-copy">
-        <h2>Android TV</h2>
-        <p><strong>Requisitos:</strong> Android TV 9 ou superior, arquitetura arm64-v8a e conexão à Internet.</p>
+        <h2 id="android-tv-title">Android TV</h2>
+        <p id="android-tv-requirements"><strong>Requisitos:</strong> Android TV 9 ou superior, arquitetura arm64-v8a e conexão à Internet.</p>
         <a class="download-button" href="./downloads/CinoTVGigante-Android-TV.apk" download>
-          ⬇ Baixar para Android TV
+          <span id="android-tv-download">⬇ Baixar para Android TV</span>
         </a>
       </div>
     </article>
@@ -43,10 +61,10 @@
     <article class="download-card android">
       <div class="platform-icon" aria-hidden="true">▦</div>
       <div class="card-copy">
-        <h2>Android geral</h2>
-        <p><strong>Requisitos:</strong> Android 9 ou superior, arquitetura arm64-v8a e conexão à Internet.</p>
+        <h2 id="android-title">Android geral</h2>
+        <p id="android-requirements"><strong>Requisitos:</strong> Android 9 ou superior, arquitetura arm64-v8a e conexão à Internet.</p>
         <a class="download-button" href="./downloads/CinoTVGigante-Android-TV.apk" download>
-          ⬇ Baixar para Android
+          <span id="android-download">⬇ Baixar para Android</span>
         </a>
       </div>
     </article>
@@ -54,10 +72,10 @@
     <article class="download-card linux">
       <div class="platform-icon" aria-hidden="true">🐧</div>
       <div class="card-copy">
-        <h2>Linux</h2>
-        <p><strong>Requisitos:</strong> Linux 64 bits x86_64, biblioteca gráfica compatível e conexão à Internet.</p>
+        <h2 id="linux-title">Linux</h2>
+        <p id="linux-requirements"><strong>Requisitos:</strong> Linux 64 bits x86_64, biblioteca gráfica compatível e conexão à Internet.</p>
         <a class="download-button" href="./downloads/CinoTVGigante-Linux-x64" download>
-          ⬇ Baixar para Linux
+          <span id="linux-download">⬇ Baixar para Linux</span>
         </a>
       </div>
     </article>
@@ -65,7 +83,8 @@
   </main>
 
   <footer class="footer">
-    CinoTV Gigante · Cinosoft · Downloads oficiais · Dados do catálogo: <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a>
+    CinoTV Gigante · Cinosoft · <span id="official-downloads">Downloads oficiais</span> · <span id="catalog-credit">Dados do catálogo</span>: <a href="https://github.com/iptv-org/iptv" target="_blank" rel="noopener">iptv-org</a>
   </footer>
+  <script src="./translations.js"></script>
 </body>
 </html>

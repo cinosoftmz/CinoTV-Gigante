@@ -58,6 +58,27 @@ body::before {
   z-index: 1;
 }
 
+.language-picker {
+  width: fit-content;
+  margin: 0 auto 18px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.language-picker select {
+  min-width: 150px;
+  height: 38px;
+  border: 1px solid rgba(231, 180, 93, 0.28);
+  border-radius: 9px;
+  background: rgba(20, 22, 27, 0.96);
+  color: var(--text);
+  padding: 0 10px;
+  font: inherit;
+}
+
 .logo {
   width: 92px;
   height: 92px;
