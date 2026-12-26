@@ -71,6 +71,7 @@ jobs:
       - name: Deploy Qt libraries
         run: |
           export LD_LIBRARY_PATH="$QT_ROOT_DIR/lib:${LD_LIBRARY_PATH:-}"
+          mkdir -p AppDir/usr/lib
           find "$QT_ROOT_DIR/lib" -maxdepth 1 -type f -name "libQt6*.so*" -exec cp -L -t AppDir/usr/lib {} +
           cp -a "$QT_ROOT_DIR/plugins" AppDir/usr/lib/
           cp -a "$QT_ROOT_DIR/qml" AppDir/usr/lib/
