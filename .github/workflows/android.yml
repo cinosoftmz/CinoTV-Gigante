@@ -21,7 +21,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: "17"
@@ -29,11 +29,12 @@ jobs:
       - name: Install Qt Android
         uses: jurplel/install-qt-action@v4
         with:
-          version: "6.8.2"
+          version: "6.7.3"
           host: "linux"
           target: "android"
           arch: "android_arm64_v8a"
-          modules: "qtquickcontrols2 qtmultimedia"
+          modules: "qtmultimedia"
+          setup-python: false
 
       - name: Prepare Android resources
         run: |
