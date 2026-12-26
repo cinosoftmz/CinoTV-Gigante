@@ -23,7 +23,7 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
+          python-version: "3.14"
 
       - name: Set up Emscripten
         run: |
@@ -37,7 +37,7 @@ jobs:
       - name: Install Qt WebAssembly
         uses: jurplel/install-qt-action@v4
         with:
-          version: "6.8.3"
+          version: "6.7.3"
           host: "linux"
           target: "desktop"
           arch: "wasm_singlethread"
