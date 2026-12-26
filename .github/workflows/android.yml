@@ -26,6 +26,12 @@ jobs:
           distribution: temurin
           java-version: "17"
 
+      - name: Pin Android build tools
+        run: |
+          python3 -m pip install --disable-pip-version-check "cmake==3.31.8" "ninja==1.12.1"
+          cmake --version
+          ninja --version
+
       - name: Install Qt Android
         uses: jurplel/install-qt-action@v4
         with:
@@ -33,22 +39,7 @@ jobs:
           host: "linux"
           target: "android"
           arch: "android_arm64_v8a"
-          modules: "qtmultimedia"
           setup-python: false
-
-      - name: Bridge Qt Quick CMake metadata
-        run: |
-          mkdir -p "$QT_ROOT_DIR/lib/cmake"
-          for src in "$QT_HOST_PATH"/lib/cmake/Qt6*; do
-            [ -d "$src" ] || continue
-            component=$(basename "$src")
-            dst="$QT_ROOT_DIR/lib/cmake/$component"
-            if [ ! -d "$dst" ]; then
-              cp -a "$src" "$dst"
-            fi
-          done
-          find "$QT_ROOT_DIR/lib/cmake" -type f \( -name '*Targets.cmake' -o -name '*Targets-noconfig.cmake' \) -exec sed -i \
-            -E 's/(libQt6[[:alnum:]_]+)\.so\.6\.7\.3/\1_arm64-v8a.so/g' {} +
 
       - name: Prepare Android resources
         run: |
@@ -63,10 +54,7 @@ jobs:
             -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK_ROOT/build/cmake/android.toolchain.cmake" \
             -DANDROID_ABI=arm64-v8a \
             -DANDROID_PLATFORM=android-28 \
-            -DANDROID_STL=c++_shared \
-            -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR;$QT_HOST_PATH" \
-            -DQt6_DIR="$QT_ROOT_DIR/lib/cmake/Qt6" \
-            -DQT_HOST_PATH="$QT_HOST_PATH"
+            -DANDROID_STL=c++_shared
 
       - name: Build APK
         run: |
