@@ -15,6 +15,9 @@ jobs:
     name: Qt Android arm64-v8a
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+      ANDROID_HOME: /usr/local/lib/android/sdk
 
     steps:
       - name: Checkout
@@ -56,6 +59,8 @@ jobs:
             -DANDROID_ABI=arm64-v8a \
             -DANDROID_PLATFORM=android-28 \
             -DANDROID_STL=c++_shared \
+            -DANDROID_SDK="$ANDROID_SDK_ROOT" \
+            -DANDROID_SDK_ROOT="$ANDROID_SDK_ROOT" \
             -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR;$QT_HOST_PATH" \
             -DQt6_DIR="$QT_ROOT_DIR/lib/cmake/Qt6" \
             -DQT_HOST_PATH="$QT_HOST_PATH" \
