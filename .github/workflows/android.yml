@@ -77,7 +77,6 @@ jobs:
       - name: Build APK
         run: |
           cmake --build build/android --parallel
-          cmake --build build/android --target CinoTVGigante-apk
 
       - name: Locate APK
         id: apk
