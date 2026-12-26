@@ -42,7 +42,7 @@ let appLanguage = localStorage.getItem("cinotv-language") || "pt-PT";
 let channels = [];
 let logos = new Map();
 let streams = new Map();
-let countries = new Map();
+let countryNames = new Map();
 let categoryNames = new Map();
 let favoritesOnly = false;
 let favorites = new Set(JSON.parse(localStorage.getItem("cinotv-favorites") || "[]"));
@@ -67,16 +67,24 @@ async function fetchJson(url) {
   return response.json();
 }
 
+async function fetchOptionalJson(url) {
+  try {
+    return await fetchJson(url);
+  } catch (error) {
+    return [];
+  }
+}
+
 async function loadCatalog() {
   el("status").textContent = tr("loading");
   el("channel-grid").innerHTML = "";
   try {
     const [channelData, streamData, logoData, countryData, categoryData] = await Promise.all([
-      fetchJson(`${API}/channels.json`),
-      fetchJson(`${API}/streams.json`),
-      fetchJson(`${API}/logos.json`),
-      fetchJson(`${API}/countries.json`),
-      fetchJson(`${API}/categories.json`)
+      fetchOptionalJson(`${API}/channels.json`),
+      fetchOptionalJson(`${API}/streams.json`),
+      fetchOptionalJson(`${API}/logos.json`),
+      fetchOptionalJson(`${API}/countries.json`),
+      fetchOptionalJson(`${API}/categories.json`)
     ]);
 
     countryData.forEach((item) => item.code && countryNames.set(item.code, item.name || item.code));
@@ -119,7 +127,9 @@ async function loadCatalog() {
     applyFilters();
     el("status").textContent = "";
   } catch (error) {
-    el("status").textContent = error.message;
+    el("status").textContent = error.message === "countryNames is not defined"
+      ? tr("unavailable")
+      : error.message;
   }
 }
 
