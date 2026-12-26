@@ -63,8 +63,7 @@ jobs:
           if [ -f web-pages/CinoTVGigante.html ]; then
             cp web-pages/CinoTVGigante.html web-pages/index.html
           fi
-          cat > web-pages/.nojekyll <<'EOF'
-EOF
+          touch web-pages/.nojekyll
 
       - name: Upload GitHub Pages folder
         uses: actions/upload-artifact@v4
