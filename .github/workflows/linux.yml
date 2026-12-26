@@ -65,17 +65,17 @@ jobs:
           Terminal=false
           EOF
           cp AppDir/CinoTVGigante.desktop AppDir/usr/share/applications/CinoTVGigante.desktop
-          cp AppDir/CinoTVGigante.desktop AppDir/CinoTVGigante.desktop
           cp AppDir/usr/share/icons/hicolor/256x256/apps/cinotv-gigante.png AppDir/cinotv-gigante.png
           chmod +x AppDir/usr/bin/CinoTVGigante
 
       - name: Deploy Qt libraries
         run: |
-          "$QT_ROOT_DIR/bin/linuxdeployqt" "AppDir/usr/bin/CinoTVGigante" \
-            -qmldir=qml \
-            -appimage \
-            -bundle-non-qt-libs \
-            -verbose=1
+          export LD_LIBRARY_PATH="$QT_ROOT_DIR/lib:${LD_LIBRARY_PATH:-}"
+          find "$QT_ROOT_DIR/lib" -maxdepth 1 -type f -name "libQt6*.so*" -exec cp -L -t AppDir/usr/lib {} +
+          cp -a "$QT_ROOT_DIR/plugins" AppDir/usr/lib/
+          cp -a "$QT_ROOT_DIR/qml" AppDir/usr/lib/
+          mkdir -p AppDir/usr/share/CinoTVGigante
+          cp -a qml AppDir/usr/share/CinoTVGigante/
 
       - name: Upload Linux AppDir and executable
         uses: actions/upload-artifact@v4
