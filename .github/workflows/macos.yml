@@ -26,7 +26,7 @@ jobs:
           version: "6.7.3"
           host: "mac"
           target: "desktop"
-          arch: "clang_64"
+          arch: "mac_arm64"
           modules: "qtmultimedia"
           setup-python: false
 
