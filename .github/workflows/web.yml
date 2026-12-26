@@ -1,0 +1,71 @@
+name: Build Web Assembly
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  build-web:
+    name: Qt WebAssembly
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Set up Emscripten
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: "3.1.56"
+
+      - name: Install Qt WebAssembly
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: "6.8.3"
+          host: "linux"
+          target: "desktop"
+          arch: "wasm_singlethread"
+          modules: "qtmultimedia"
+          setup-python: false
+
+      - name: Configure
+        run: |
+          "$QT_ROOT_DIR/bin/qt-cmake" -S . -B build/web \
+            -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_TOOLCHAIN_FILE="$QT_ROOT_DIR/lib/cmake/Qt6/qt.toolchain.cmake"
+
+      - name: Build WebAssembly
+        run: |
+          cmake --build build/web --parallel
+
+      - name: Prepare GitHub Pages folder
+        run: |
+          mkdir -p web-pages
+          find build/web -maxdepth 3 -type f \( -name "*.html" -o -name "*.js" -o -name "*.wasm" -o -name "*.data" -o -name "*.svg" -o -name "*.png" \) -exec cp -f {} web-pages/ \;
+          test -f web-pages/CinoTVGigante.html || test -f web-pages/index.html
+          if [ -f web-pages/CinoTVGigante.html ]; then
+            cp web-pages/CinoTVGigante.html web-pages/index.html
+          fi
+          cat > web-pages/.nojekyll <<'EOF'
+EOF
+
+      - name: Upload GitHub Pages folder
+        uses: actions/upload-artifact@v4
+        with:
+          name: CinoTVGigante-GitHub-Pages
+          path: web-pages
+          if-no-files-found: error
+          retention-days: 14
