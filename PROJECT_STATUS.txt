@@ -1,0 +1,11 @@
+CINOTV GIGANTE 2.2.0 — CINOSOFT
+
+Consolidado: catálogo IPTV-org, player Qt Multimedia, sete pacotes, entrada direta sem conta, modo DEMO FREE, descrição comercial com preços e instruções ao cliente, leitura em voz alta via Windows SAPI e ilustração Smart TV desenhada em QML.
+
+TTS: SpeechService usa PowerShell + SAPI do Windows. Procura voz portuguesa instalada e permite iniciar/parar a leitura no diálogo Sobre o CinoTV. Não requer Qt TextToSpeech.
+
+DEMO FREE: todos os canais/idiomas elegíveis continuam acessíveis. “Pagar / Entrar” simula ativação gratuita. Não há integração bancária, cobrança ou autenticação real.
+
+Substituição: copiar somente o conteúdo de SUBSTITUIR_NO_PROJETO_QT para a raiz do projeto Qt Quick. Copiar também src/speechservice.h e src/speechservice.cpp. Preservar .user e build-*; reconfigurar CMake se solicitado.
+
+Validação: revisão estática e verificação do ZIP concluídas. Compilação real não executada porque este ambiente não dispõe de Qt/MinGW nem Qt Creator.

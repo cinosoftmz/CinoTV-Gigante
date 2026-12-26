@@ -1,0 +1,14 @@
+SUBSTITUIÇÃO SEGURA — CINOTV GIGANTE 2.2.0
+
+1. Fecha o projeto no Qt Creator e faz uma cópia de segurança.
+2. Copia o CONTEÚDO desta pasta para a raiz do teu projeto Qt Quick existente.
+3. Autoriza substituir CMakeLists.txt e os ficheiros com o mesmo caminho.
+4. Confirma que os novos ficheiros src/speechservice.h e src/speechservice.cpp foram copiados.
+5. Mantém .user e pastas build-*; reconfigura o CMake/kit se o Qt Creator solicitar.
+6. Abre novamente CMakeLists.txt e clica Run.
+
+IMPORTANTE: não coloques esta pasta como subpasta dentro do projeto. Copia o seu conteúdo.
+
+Novidade: “Sobre o CinoTV” apresenta a descrição comercial e o botão “Ouvir descrição” usa a voz SAPI instalada no Windows. Para português, instala uma voz portuguesa nas definições de voz do Windows, se ainda não existir.
+
+DEMO FREE: criar conta/entrar é direto. “Pagar / Entrar” apenas simula ativação gratuita. Nenhum pagamento real é efetuado. Todos os canais elegíveis permanecem desbloqueados.

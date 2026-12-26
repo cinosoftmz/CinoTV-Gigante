@@ -1,0 +1,9 @@
+.git/
+build/
+dist/
+test-install/
+*.exe
+*.dll
+*.qm
+*.user
+.qtcreator/

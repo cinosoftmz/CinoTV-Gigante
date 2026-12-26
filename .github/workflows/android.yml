@@ -1,0 +1,72 @@
+name: Build Android TV APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  build-apk:
+    name: Qt Android arm64-v8a
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Qt Android
+        uses: jurplel/install-qt-action@v4
+        with:
+          version: "6.8.3"
+          host: "linux"
+          target: "android"
+          arch: "android_arm64_v8a"
+          modules: "qtquickcontrols2 qtmultimedia"
+
+      - name: Prepare Android resources
+        run: |
+          mkdir -p android/res/drawable
+          cp assets/cinotv-logo.png android/res/drawable/icon.png
+
+      - name: Configure
+        run: |
+          cmake -S . -B build/android \
+            -G Ninja \
+            -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_TOOLCHAIN_FILE="$ANDROID_NDK_ROOT/build/cmake/android.toolchain.cmake" \
+            -DANDROID_ABI=arm64-v8a \
+            -DANDROID_PLATFORM=android-28 \
+            -DANDROID_STL=c++_shared \
+            -DCMAKE_PREFIX_PATH="$QT_ROOT"
+
+      - name: Build APK
+        run: |
+          cmake --build build/android --parallel
+          cmake --build build/android --target CinoTVGigante-apk
+
+      - name: Locate APK
+        id: apk
+        run: |
+          APK=$(find build/android -type f -name "*.apk" | head -n 1)
+          test -n "$APK"
+          echo "apk=$APK" >> "$GITHUB_OUTPUT"
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CinoTVGigante-Android-TV-arm64-v8a
+          path: ${{ steps.apk.outputs.apk }}
+          if-no-files-found: error
+          retention-days: 14

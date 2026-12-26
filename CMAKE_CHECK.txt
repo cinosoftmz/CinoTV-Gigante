@@ -1,0 +1,13 @@
+CINOTV GIGANTE 2.2.0 — REVISÃO ESTÁTICA
+
+CMake:
+- Qt 6.5+ Quick, QuickControls2, Multimedia, Network.
+- C++17, AUTOMOC, qt_add_qml_module.
+- SpeechService header/source incluídos no target.
+- Sem dependência do módulo Qt TextToSpeech; TTS usa QProcess/Windows SAPI.
+
+QML:
+- Main.qml mantém o catálogo/player/pacotes e acrescenta diálogo Sobre, texto de venda, botão Ouvir/Parar e visual Smart TV em elementos QML.
+- Contagens de chaves/chavetas e parênteses verificadas de forma estática.
+
+Limitação: Qt/MinGW não estão instalados neste ambiente; não foi possível executar cmake configure/build, qmllint ou testar SAPI. A validação final deve ser feita no Qt Creator do Windows do utilizador.
