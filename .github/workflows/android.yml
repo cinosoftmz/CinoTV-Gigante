@@ -67,7 +67,8 @@ jobs:
             -DANDROID_STL=c++_shared \
             -DCMAKE_PREFIX_PATH="$QT_ROOT_DIR;$QT_HOST_PATH" \
             -DQt6_DIR="$QT_ROOT_DIR/lib/cmake/Qt6" \
-            -DQT_HOST_PATH="$QT_HOST_PATH"
+            -DQT_HOST_PATH="$QT_HOST_PATH" \
+            -DQT_DEBUG_FIND_PACKAGE=ON
 
       - name: Build APK
         run: |
