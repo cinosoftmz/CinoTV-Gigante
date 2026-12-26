@@ -33,8 +33,15 @@ jobs:
           host: "linux"
           target: "android"
           arch: "android_arm64_v8a"
-          modules: "qtqml qtquick qtmultimedia"
+          modules: "qtmultimedia"
           setup-python: false
+
+      - name: Inspect Qt Quick package
+        run: |
+          echo "Target Qt root: $QT_ROOT_DIR"
+          find "$QT_ROOT_DIR" -name 'Qt6QuickConfig.cmake' -o -name 'libQt6Quick*' | sort
+          echo "Host Qt root: $QT_HOST_PATH"
+          find "$QT_HOST_PATH" -name 'Qt6QuickConfig.cmake' -o -name 'libQt6Quick*' | sort
 
       - name: Prepare Android resources
         run: |
